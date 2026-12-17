@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "bank-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "看画",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.2258537563570484,
+        0.5325932081951951
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "到栏杆旁等一艘渡船。"
+        ],
+        [
+          145,
+          288,
+          "exhibit3",
+          "沿岸走到临水画廊。"
+        ],
+        [
+          289,
+          432,
+          "exhibit2",
+          "在砖墙边的露台稍作休息。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "喝咖啡",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.7954270538713184,
+        0.4883847496547117
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "在砖墙边的露台稍作休息。"
+        ],
+        [
+          145,
+          288,
+          "coffee1",
+          "到栏杆旁等一艘渡船。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "先在河边看看旧书和器物。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "逛书摊",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.8490996670089725,
+        0.57208997147228
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls0",
+          "先在河边看看旧书和器物。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "到栏杆旁等一艘渡船。"
+        ],
+        [
+          289,
+          432,
+          "stalls3",
+          "沿岸走到临水画廊。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "观景台",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit3",
+      "frame": 145,
+      "text": "河岸画廊",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 289,
+      "text": "露台咖啡",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "露台咖啡",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee1",
+      "frame": 145,
+      "text": "观景台",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "旧书摊",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 1,
+      "text": "旧书摊",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "观景台",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 289,
+      "text": "河岸画廊",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

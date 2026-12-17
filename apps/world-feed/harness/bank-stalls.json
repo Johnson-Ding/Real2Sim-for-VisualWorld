@@ -1,0 +1,44 @@
+{
+  "version": "bank-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls0",
+      "text": "旧书摊",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "观景台",
+      "frame": 145
+    },
+    {
+      "id": "stalls3",
+      "text": "河岸画廊",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls0",
+      "先在河边看看旧书和器物。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "到栏杆旁等一艘渡船。"
+    ],
+    [
+      289,
+      432,
+      "stalls3",
+      "沿岸走到临水画廊。"
+    ]
+  ]
+}

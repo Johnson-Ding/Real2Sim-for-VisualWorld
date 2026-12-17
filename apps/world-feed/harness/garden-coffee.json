@@ -1,0 +1,44 @@
+{
+  "version": "garden-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "窗边咖啡",
+      "frame": 1
+    },
+    {
+      "id": "coffee1",
+      "text": "水镜庭院",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "器物市集",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "从市集拐进暖光下的咖啡窗口。"
+    ],
+    [
+      145,
+      288,
+      "coffee1",
+      "沿树荫停一停，看一池倒影。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "白篷下有一盏小灯，试试摆在家里。"
+    ]
+  ]
+}

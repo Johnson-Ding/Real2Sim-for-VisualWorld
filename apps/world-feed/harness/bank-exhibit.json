@@ -1,0 +1,44 @@
+{
+  "version": "bank-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "观景台",
+      "frame": 1
+    },
+    {
+      "id": "exhibit3",
+      "text": "河岸画廊",
+      "frame": 145
+    },
+    {
+      "id": "exhibit2",
+      "text": "露台咖啡",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "到栏杆旁等一艘渡船。"
+    ],
+    [
+      145,
+      288,
+      "exhibit3",
+      "沿岸走到临水画廊。"
+    ],
+    [
+      289,
+      432,
+      "exhibit2",
+      "在砖墙边的露台稍作休息。"
+    ]
+  ]
+}

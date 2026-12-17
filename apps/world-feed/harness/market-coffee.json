@@ -1,0 +1,44 @@
+{
+  "version": "market-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "烘焙咖啡",
+      "frame": 1
+    },
+    {
+      "id": "coffee1",
+      "text": "鲜果档",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "面包摊",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "沿铁架走到柜台喝一杯。"
+    ],
+    [
+      145,
+      288,
+      "coffee1",
+      "先看时令果蔬的色彩。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "在条纹棚下挑一件餐桌小物。"
+    ]
+  ]
+}

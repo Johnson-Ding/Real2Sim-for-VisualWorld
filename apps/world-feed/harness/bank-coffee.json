@@ -1,0 +1,44 @@
+{
+  "version": "bank-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "露台咖啡",
+      "frame": 1
+    },
+    {
+      "id": "coffee1",
+      "text": "观景台",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "旧书摊",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "在砖墙边的露台稍作休息。"
+    ],
+    [
+      145,
+      288,
+      "coffee1",
+      "到栏杆旁等一艘渡船。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "先在河边看看旧书和器物。"
+    ]
+  ]
+}

@@ -5,7 +5,7 @@
 ## 两个应用场景
 
 - **创作世界**。本仓库将同一事件编排成三条人物视角，用 Blender 和静态高斯生成开场，再接入模拟选人付费。
-- **分发世界**。[World Feed](https://github.com/Johnson-Ding/world-feed) 复用 WorldPack 轨道校验，在全屏视频中上下换世界、左右换机位，并可进入 Three.js 场景。[下载交互实录](https://github.com/Johnson-Ding/world-feed/releases/download/v0.1.0/world-feed.mp4)
+- **分发世界**。[World Feed](apps/world-feed) 复用 WorldPack 轨道校验，在全屏视频中上下换世界、左右换机位，并可进入 Three.js 场景。[下载交互实录](https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/apps/world-feed/docs/world-feed.mp4)
 
 两个样例分别演示人物叙事和地点探索。当前共享数据验证逻辑，视频需各自构建。原创代码采用 [MIT](LICENSE)，第三方依赖和外部素材各自遵循原许可。
 

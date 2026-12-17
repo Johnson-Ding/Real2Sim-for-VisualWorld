@@ -1,0 +1,44 @@
+{
+  "version": "garden-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls0",
+      "text": "器物市集",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "水镜庭院",
+      "frame": 145
+    },
+    {
+      "id": "stalls3",
+      "text": "艺术书房",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls0",
+      "白篷下有一盏小灯，试试摆在家里。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "沿树荫停一停，看一池倒影。"
+    ],
+    [
+      289,
+      432,
+      "stalls3",
+      "翻一本摄影集，再看庭院里的雕塑。"
+    ]
+  ]
+}

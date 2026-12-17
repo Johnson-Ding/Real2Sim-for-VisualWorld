@@ -1,0 +1,44 @@
+{
+  "version": "market-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls0",
+      "text": "面包摊",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "鲜果档",
+      "frame": 145
+    },
+    {
+      "id": "stalls3",
+      "text": "拱廊花店",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls0",
+      "在条纹棚下挑一件餐桌小物。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "先看时令果蔬的色彩。"
+    ],
+    [
+      289,
+      432,
+      "stalls3",
+      "在尽头的花店挑一束花。"
+    ]
+  ]
+}

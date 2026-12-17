@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "garden-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "慢看展",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.2258537563570484,
+        0.5325932081951951
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "沿树荫停一停，看一池倒影。"
+        ],
+        [
+          145,
+          288,
+          "exhibit3",
+          "翻一本摄影集，再看庭院里的雕塑。"
+        ],
+        [
+          289,
+          432,
+          "exhibit2",
+          "从市集拐进暖光下的咖啡窗口。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "喝咖啡",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.7954270538713184,
+        0.4883847496547117
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "从市集拐进暖光下的咖啡窗口。"
+        ],
+        [
+          145,
+          288,
+          "coffee1",
+          "沿树荫停一停，看一池倒影。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "白篷下有一盏小灯，试试摆在家里。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "逛市集",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.8490996670089725,
+        0.57208997147228
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls0",
+          "白篷下有一盏小灯，试试摆在家里。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "沿树荫停一停，看一池倒影。"
+        ],
+        [
+          289,
+          432,
+          "stalls3",
+          "翻一本摄影集，再看庭院里的雕塑。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "水镜庭院",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit3",
+      "frame": 145,
+      "text": "艺术书房",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 289,
+      "text": "窗边咖啡",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "窗边咖啡",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee1",
+      "frame": 145,
+      "text": "水镜庭院",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "器物市集",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 1,
+      "text": "器物市集",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "水镜庭院",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 289,
+      "text": "艺术书房",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

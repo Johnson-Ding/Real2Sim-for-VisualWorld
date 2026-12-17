@@ -1,0 +1,44 @@
+{
+  "version": "market-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "鲜果档",
+      "frame": 1
+    },
+    {
+      "id": "exhibit3",
+      "text": "拱廊花店",
+      "frame": 145
+    },
+    {
+      "id": "exhibit2",
+      "text": "烘焙咖啡",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "先看时令果蔬的色彩。"
+    ],
+    [
+      145,
+      288,
+      "exhibit3",
+      "在尽头的花店挑一束花。"
+    ],
+    [
+      289,
+      432,
+      "exhibit2",
+      "沿铁架走到柜台喝一杯。"
+    ]
+  ]
+}
