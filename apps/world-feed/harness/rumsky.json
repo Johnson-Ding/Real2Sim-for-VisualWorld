@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "rumsky-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "砂岩峡谷",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.4957564138323701,
+        0.4445651045121627
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "看星河从两侧岩壁之间升起。"
+        ],
+        [
+          145,
+          288,
+          "exhibit2",
+          "走近三脚架，顺着镜筒看星星。"
+        ],
+        [
+          289,
+          432,
+          "exhibit0",
+          "靠在织毯旁，抬头寻找银河。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "观星镜",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.6081822454358718,
+        0.5136992794913603
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "走近三脚架，顺着镜筒看星星。"
+        ],
+        [
+          145,
+          288,
+          "coffee3",
+          "坐在低灯旁，等眼睛适应夜色。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "靠在织毯旁，抬头寻找银河。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "余烬",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.4025009973388992,
+        0.5575850806932763
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls3",
+          "坐在低灯旁，等眼睛适应夜色。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "看星河从两侧岩壁之间升起。"
+        ],
+        [
+          289,
+          432,
+          "stalls0",
+          "靠在织毯旁，抬头寻找银河。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "砂岩峡谷",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 145,
+      "text": "观星镜",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit0",
+      "frame": 289,
+      "text": "观星毯",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "观星镜",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee3",
+      "frame": 145,
+      "text": "余烬",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "观星毯",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 1,
+      "text": "余烬",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "砂岩峡谷",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 289,
+      "text": "观星毯",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

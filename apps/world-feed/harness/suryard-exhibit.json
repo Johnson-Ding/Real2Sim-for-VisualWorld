@@ -1,0 +1,44 @@
+{
+  "version": "suryard-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "船艏",
+      "frame": 1
+    },
+    {
+      "id": "exhibit2",
+      "text": "肋骨间",
+      "frame": 145
+    },
+    {
+      "id": "exhibit0",
+      "text": "拼接处",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "绕到船艏看起翘的龙骨。"
+    ],
+    [
+      145,
+      288,
+      "exhibit2",
+      "从船内看两侧木肋的弧线。"
+    ],
+    [
+      289,
+      432,
+      "exhibit0",
+      "添上新木板，看看船体轮廓。"
+    ]
+  ]
+}

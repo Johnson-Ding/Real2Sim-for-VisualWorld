@@ -1,0 +1,44 @@
+{
+  "version": "suryard-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "肋骨间",
+      "frame": 1
+    },
+    {
+      "id": "coffee3",
+      "text": "海湾",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "拼接处",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "从船内看两侧木肋的弧线。"
+    ],
+    [
+      145,
+      288,
+      "coffee3",
+      "跨过船台远望水湾和岸上的塔。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "添上新木板，看看船体轮廓。"
+    ]
+  ]
+}

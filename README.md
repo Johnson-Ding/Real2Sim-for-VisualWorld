@@ -1,14 +1,22 @@
-# Open World Harness · 见证同一个世界
+# Real2Sim for Visual World
 
-从同一段历史生成多个人物视角，再用四向滑动探索不同世界。点击动态预览打开完整 MP4。
+[进入官网](https://johnson-ding.github.io/Real2Sim-for-VisualWorld/)　·　[直接体验 World Feed](https://johnson-ding.github.io/Real2Sim-for-VisualWorld/app/)　·　[创作工具](skills/open-world/SKILL.md)
+
+**一段历史，可以有多少种看法？** 在街垒上听见枪声的人，和屋顶上看见人群散开的人，经历的是同一刻。我们想让创作者只编排一次事件，让观众自己决定站在哪里。
+
+**Open World Harness · 创作世界**　七个 Skills 把剧本拆成可见事件、空间和表演。用 Blender 固定场景，用高斯重建完成进场，再从同一条时间线导出每个人物的所见所闻。
+
+**World Feed · 分发世界**　打开就看，上下滑换世界，左右滑换视角。进入三维地点时随机选一个初始机位。想再看一眼，点「生成」让浏览器在场景里计算一条新镜头路径，还可以保存视频。
+
+本版包含九个可进入的三维世界和四组插画攻略。下方是三个演示，点击预览打开完整 MP4。
 
 <table>
 <tr>
-<td align="center" ><a href="https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/docs/paris.mp4"><img src="docs/paris.gif" width="560" alt="见证巴黎 动态预览"><br><strong>▶ 见证巴黎</strong>　01:59</a></td>
-<td align="center" rowspan="2"><a href="https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/apps/world-feed/docs/world-feed.mp4"><img src="apps/world-feed/docs/world-feed.gif" width="300" alt="世界视频流 动态预览"><br><strong>▶ 世界视频流</strong>　00:22</a></td>
+<td align="center" ><a href="https://raw.githubusercontent.com/Johnson-Ding/Real2Sim-for-VisualWorld/main/docs/paris.mp4"><img src="docs/paris.gif" width="560" alt="见证巴黎 动态预览"><br><strong>▶ 见证巴黎</strong>　01:59</a></td>
+<td align="center" rowspan="2"><a href="https://raw.githubusercontent.com/Johnson-Ding/Real2Sim-for-VisualWorld/main/apps/world-feed/docs/world-feed.mp4"><img src="apps/world-feed/docs/world-feed.gif" width="300" alt="世界视频流 动态预览"><br><strong>▶ 世界视频流</strong>　00:22</a></td>
 </tr>
 <tr>
-<td align="center" ><a href="https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/docs/seventeen.mp4"><img src="docs/seventeen.gif" width="560" alt="十七号 动态预览"><br><strong>▶ 十七号</strong>　00:22.5</a></td>
+<td align="center" ><a href="https://raw.githubusercontent.com/Johnson-Ding/Real2Sim-for-VisualWorld/main/docs/seventeen.mp4"><img src="docs/seventeen.gif" width="560" alt="十七号 动态预览"><br><strong>▶ 十七号</strong>　00:22.5</a></td>
 </tr>
 </table>
 
@@ -19,7 +27,7 @@
 ## 两个应用场景
 
 - **创作世界**。本仓库将同一事件编排成三条人物视角，用 Blender 和静态高斯生成开场，再接入模拟选人付费。
-- **分发世界**。[World Feed](apps/world-feed) 复用 WorldPack 轨道校验，在全屏视频中上下换世界、左右换机位，并可进入 Three.js 场景。[下载交互实录](https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/apps/world-feed/docs/world-feed.mp4)
+- **分发世界**。[World Feed](apps/world-feed) 复用 WorldPack 轨道校验，在全屏视频中上下换世界、左右换机位，并可进入 Three.js 场景。[下载交互实录](https://raw.githubusercontent.com/Johnson-Ding/Real2Sim-for-VisualWorld/main/apps/world-feed/docs/world-feed.mp4)
 
 两个样例分别演示人物叙事和地点探索。当前共享数据验证逻辑，视频需各自构建。原创代码采用 [MIT](LICENSE)，第三方依赖和外部素材各自遵循原许可。
 
@@ -64,3 +72,7 @@ bash stage.sh 960 12 empty:90,131 reverse:90 register:90 seats:90 sign:121
 角色脚本另需本地授权 MakeHuman 资产放入 assets/，骨架、贴图、服装要求见 src/cast.py 和 src/play.py。用 `bash build.sh 768 8 wide:120,121 lin:121 xu:121 qiao:121` 生成 Tide4.blend。部分 Skill 附带旧版项目命令，当前样例以这里的路径为准。角色片需另行渲染、混音、加字幕，放入 site/media/{lin,xu,qiao}.mp4。运行 `python3 src/config.py` 更新样例哈希，再用 `python3 -B skills/world-screen/scripts/server.py --open` 本机预览。更换故事时同步修改样例配置、相机、锚点、表演和模板文案。
 
 仓库不分发素材、参考图、角色资产、视频、权重或订单。示例哈希不能证明本地已有视频。仅提供本地模拟支付和可选 ComfyUI 适配器。无真实扣款、生产鉴权或生成耗时保证。切勿公开托管本地服务。
+
+## 官网开发
+
+[官网源码](website) 与 [App 源码](apps/world-feed) 分开维护。运行 `sh build-site.sh` 将两者组装到 GitHub Pages 的 main /docs 目录。

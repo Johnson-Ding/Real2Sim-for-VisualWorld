@@ -22,11 +22,17 @@ worlds=[
  ('面包摊','在条纹棚下挑一件餐桌小物。'),('鲜果档','先看时令果蔬的色彩。'),('烘焙咖啡','沿铁架走到柜台喝一杯。'),('拱廊花店','在尽头的花店挑一束花。')],['寻花','喝咖啡','逛市集']),
  ('bank','伦敦 · 泰晤士河岸',[
  ('旧书摊','先在河边看看旧书和器物。'),('观景台','到栏杆旁等一艘渡船。'),('露台咖啡','在砖墙边的露台稍作休息。'),('河岸画廊','沿岸走到临水画廊。')],['看画','喝咖啡','逛书摊'])]
+extra=json.loads(Path('src/six/worlds.json').read_text())
+for key,w in extra.items():
+    worlds.append((key,w['name'],w['stops'],[w['stops'][i][0] for i in [1,2,3]]))
 out=[]
 for wid,city,stops,themes in worlds:
     pts=[[3.2,1.34,5],[-3.3,1.05,0],[4.65,1.55,-5],[0,2.2,-14]]
     keys=['exhibit','coffee','stalls']
     plans=[[1,3,2],[2,1,0],[0,1,3]]
+    if wid in extra:
+        pts=[v[3:6] for v in extra[wid]['views']]
+        plans=[[1,2,0],[2,3,0],[3,1,0]]
     pack=dict(version=1,id=wid+'-01',time='16:30',empty='entry',fps=24,frames=432,
        captures=[dict(id='front',split='train'),dict(id='side',split='test')],roles=[],events=[])
     for i,(key,order) in enumerate(zip(keys,plans)):

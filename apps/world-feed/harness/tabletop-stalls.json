@@ -1,0 +1,44 @@
+{
+  "version": "tabletop-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls3",
+      "text": "山顶栈道",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "上站",
+      "frame": 145
+    },
+    {
+      "id": "stalls0",
+      "text": "观景台",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls3",
+      "在岩石和灌木间回望缆车站。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "顺着索道看圆形轿厢靠近山顶。"
+    ],
+    [
+      289,
+      432,
+      "stalls0",
+      "在护栏旁俯瞰大西洋。"
+    ]
+  ]
+}

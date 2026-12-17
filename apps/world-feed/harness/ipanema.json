@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "ipanema-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "海滩球场",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.45246036068997386,
+        0.5160832217816187
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "踩着沙纹，向橙色球门靠近。"
+        ],
+        [
+          145,
+          288,
+          "exhibit2",
+          "沿着白色浪线看向西端的双峰。"
+        ],
+        [
+          289,
+          432,
+          "exhibit0",
+          "跟着足球看球网后的双峰。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "浪花边",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.13283911879884175,
+        0.4784665793973798
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "沿着白色浪线看向西端的双峰。"
+        ],
+        [
+          145,
+          288,
+          "coffee3",
+          "在条纹伞下看球场。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "跟着足球看球网后的双峰。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "遮阳伞下",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.4975340913989103,
+        0.4958176459071592
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls3",
+          "在条纹伞下看球场。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "踩着沙纹，向橙色球门靠近。"
+        ],
+        [
+          289,
+          432,
+          "stalls0",
+          "跟着足球看球网后的双峰。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "海滩球场",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 145,
+      "text": "浪花边",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit0",
+      "frame": 289,
+      "text": "球门前",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "浪花边",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee3",
+      "frame": 145,
+      "text": "遮阳伞下",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "球门前",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 1,
+      "text": "遮阳伞下",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "海滩球场",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 289,
+      "text": "球门前",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

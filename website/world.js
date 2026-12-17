@@ -1,0 +1,270 @@
+const $=(sel,base=document)=>base.querySelector(sel);
+const all=(sel,base=document)=>Array.from(base.querySelectorAll(sel));
+const svg=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const n2=n=>String(n).padStart(2,'0');
+const tri=n=>(n+3)%3;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const dialog=$('dialog'), theater=$('.theater');
+const sections=[], players=new Set();
+let english=false, expanded=null;
+const text=pair=>pair[english?1:0];
+const stories=[
+ {title:['巴黎 · 1832','Paris · 1832'],files:['street','boy','sky'],views:[['沙威','Javert'],['伽弗洛什','Gavroche'],['屋顶','Rooftop']],next:'#tide',nextName:['下一个世界','Next world']},
+ {title:['潮线医院 · 十七号','Tideline · No. 17'],files:['lin','xu','qiao'],views:[['林澄','Lin Cheng'],['许真','Xu Zhen'],['乔岸','Qiao An']],next:'#feed',nextName:['漫游 World Feed','Explore World Feed'],sync:true}
+];
+const places=[
+ {id:'garden',title:['杭州 · 天目里','Hangzhou · OōEli'],views:[['慢看展','Art'],['喝咖啡','Coffee'],['逛市集','Market']]},
+ {id:'market',title:['伦敦 · 博罗市场','London · Borough Market'],views:[['寻花','Flowers'],['喝咖啡','Coffee'],['逛市集','Market']]},
+ {id:'bank',title:['伦敦 · 泰晤士河岸','London · Thames'],views:[['看画','Art'],['喝咖啡','Coffee'],['逛书摊','Books']]}
+];
+for(const p of places)p.files=[0,1,2].map(i=>p.id+'-'+i);
+
+function drag(target,player){
+ let start=null,last,velocity=0;
+ const finish=(e,cancel=false)=>{
+   if(!start||start.pointerId!==e.pointerId)return;
+   const x=e.clientX-start.clientX,y=e.clientY-start.clientY;
+   if(e.timeStamp-last.timeStamp>100)velocity=0;
+   const impulse=x+Math.max(-60,Math.min(60,velocity*85));
+   const horizontal=Math.abs(x)>Math.abs(y)*1.12;
+   start=null;
+   if(!cancel && horizontal && Math.abs(x)>12 && Math.abs(impulse)>Math.min(86,target.clientWidth*.13)){
+     player.show(tri(player.index+(x<0?1:-1)));
+   }else if(!cancel && player.full && player.feed && !horizontal && Math.abs(y)>42){
+     changePlace(player.place+(y<0?1:-1));
+   }
+   player.shift(0);
+ };
+ target.addEventListener('pointerdown',e=>{
+   if(start||!e.isPrimary||e.button!==0||e.target.closest('button,a,input'))return;
+   start=last=e;velocity=0;
+   target.setPointerCapture(e.pointerId);
+ });
+ target.addEventListener('pointermove',e=>{
+   if(!start||start.pointerId!==e.pointerId)return;
+   let dx=e.clientX-start.clientX;
+   if(Math.abs(dx)>Math.abs(e.clientY-start.clientY)){
+     velocity=.5*velocity+.5*(e.clientX-last.clientX)/Math.max(1,e.timeStamp-last.timeStamp);
+     player.shift(85*Math.tanh(dx/230));
+   }
+   last=e;
+ });
+ target.addEventListener('pointerup',e=>finish(e));
+ for(const key of ['pointercancel','lostpointercapture'])target.addEventListener(key,e=>finish(e,true));
+}
+class Player{
+ constructor(root,story,full=false,index=0,start=0){
+   this.root=root;this.story=story;this.full=full;this.feed=!!story.id;
+   this.visible=full;this.paused=motion.matches;this.index=index;
+   this.place=places.indexOf(story);
+   this.screen=$('.screen',root);this.switches=$('.switches',root);
+   this.pause=$('.pause',root);this.note=$('.note',root);
+   this.shots=[];this.fail=false;
+   this.pause.onclick=()=>{
+     if(this.fail){this.active.remove();this.shots[this.index]=null;this.paused=false;this.show(this.index);return}
+     this.paused=!this.paused;this.refresh();
+   };
+   this.switches?.addEventListener('click',this.choose=e=>{
+     const button=e.target.closest('.view');if(button)this.show(Number(button.dataset.i));
+   });
+   
+   drag(this.full?this.screen:this.root,this);
+   if(!this.full){
+     this.observer=new IntersectionObserver(([entry])=>{this.visible=entry.isIntersecting;this.refresh()},{threshold:0});
+     this.observer.observe(root);
+     if(!this.feed)this.dust=window.dust?.(root);
+   }
+   if(full&&!this.feed){
+     const slider=$('input',root);
+     slider.oninput=()=>{if(this.video.readyState)this.video.currentTime=+slider.value};
+   }
+   players.add(this);this.show(index,start);
+ }
+ shift(px){
+   if(motion.matches)return;
+   this.screen.style.transition=px?'none':'transform .62s cubic-bezier(.16,.86,.23,1)';
+   this.screen.style.transform=px?`translateX(${px}px) scale(1.06)`:'';
+   this.dust?.drag(px);
+ }
+ make(i){
+   const file=this.story.files[i],wrap=document.createElement('div');
+   wrap.className='shot';
+   wrap.innerHTML=`<img src="media/${file}.jpg" alt=""><video playsinline muted loop preload="none" aria-hidden="true"></video>`;
+   this.screen.append(wrap);
+   const v=$('video',wrap);v.muted=true;
+   v.playbackRate=this.feed||this.story.sync?1:.62;
+   v.onloadedmetadata=()=>{
+     if(v.jump!=null)v.currentTime=Math.min(v.jump,v.duration-.05);
+     v.jump=null;
+   };
+   v.onloadeddata=()=>{wrap.classList.add('ready');if(wrap===this.active)this.clock()};
+   v.ontimeupdate=()=>{if(wrap===this.active)this.clock()};
+   v.onerror=()=>{wrap.classList.remove('ready');if(wrap===this.active){this.fail=true;this.refresh()}};
+   v.src='media/'+file+'.mp4';
+   return wrap;
+ }
+ show(i,start){
+   const time=start??(this.story.sync?this.video?.currentTime:0)??0;
+   if(this.active&&i!==this.index){
+     this.video.pause();
+     const old=this.active;
+     old.classList.remove('on');
+     if(!motion.matches){
+       old.classList.add('leaving');
+       clearTimeout(old.fade);
+       old.fade=setTimeout(()=>old.classList.remove('leaving'),460);
+     }
+   }
+   this.index=i;
+   const shot=this.shots[i]??=this.make(i);
+   this.active=shot;this.video=$('video',shot);
+   if(time||this.story.sync){
+     if(this.video.readyState)this.video.currentTime=time;
+     else this.video.jump=time;
+   }
+   this.fail=!!this.video.error;
+   if(!shot.classList.contains('on')){
+     shot.classList.remove('leaving');
+     void shot.offsetWidth;
+     shot.classList.add('on');
+   }
+   if(this.paused && time && !this.video.readyState)this.video.preload='auto';
+   this.labels();this.refresh();
+ }
+ labels(){
+   const story=this.story;
+   if(this.switches){
+     if(this.switches.dataset.set!==story.files[0]){
+       this.switches.dataset.set=story.files[0];
+       this.switches.innerHTML=story.files.map((file,i)=>`<button class="view" data-i="${i}">${this.feed?'':`<img src="media/${file}.jpg" alt="">`}<span><b class="number">${n2(i+1)}</b><span class="name"></span></span></button>`).join('');
+     }
+     all('.view',this.switches).forEach((b,i)=>{
+       b.setAttribute('aria-pressed',i===this.index);
+       $('.name',b).textContent=text(story.views[i]);
+     });
+   }
+   if(this.full){
+     $('.now',this.root).textContent=text(story.title);
+     if(!this.feed)$('input',this.root).ariaLabel=text(['播放进度','Seek']);
+   }else if(!this.feed){
+     $('.next span:last-child',this.root).textContent=text(story.nextName);
+   }else{
+     all('.aside',this.root).forEach((el,i)=>el.src='media/'+story.files[tri(this.index+(i?1:-1))]+'.jpg');
+     all('.places button').forEach((el,i)=>{
+       el.setAttribute('aria-pressed',this.place===i);$('.name',el).textContent=text(places[i].title);
+     });
+   }
+   this.status();
+ }
+ clock(){
+   if(!this.full||this.feed)return;
+   const v=this.video,d=v.duration||0,slider=$('input',this.root);
+   slider.disabled=!d;slider.max=d;slider.value=v.currentTime;
+   $('.time',this.root).textContent=`${n2(Math.floor(v.currentTime))} / ${n2(Math.ceil(d))} s`;
+ }
+ status(){
+   let label=text(this.fail?['重试加载','Retry video']:this.paused?['播放','Play']:['暂停','Pause']);
+   this.pause.ariaLabel=label;this.pause.title=label;
+   this.pause.innerHTML=this.fail?'↻':svg(this.paused?'play':'pause');
+   this.note.textContent=this.fail?text(['视频加载失败，已显示静帧','Video unavailable · Still frame']):'';
+   this.note.hidden=!this.fail;
+   this.clock();
+ }
+ refresh(){
+   const run=this.visible&&!document.hidden&&(this.full||!dialog.open)&&!this.paused&&!this.fail;
+   const v=this.video;
+   if(run){
+     v.play().catch(err=>{
+       if(v===this.video&&err.name==='NotAllowedError'){this.paused=true;this.status();this.dust?.run(false)}
+     });
+   }else v.pause();
+   this.dust?.run(run&&!motion.matches);this.status();
+ }
+ setPlace(i){
+   if(i===this.place)return;
+   this.clear();this.place=i;this.story=places[i];this.show(0);
+ }
+ clear(){
+   for(const s of this.shots)if(s){
+     const v=$('video',s);v.onerror=v.onloadedmetadata=v.onloadeddata=v.ontimeupdate=null;
+     v.pause();v.removeAttribute('src');v.load();s.remove();
+   }
+   this.shots=[];this.video=this.active=null;
+ }
+}
+const screen='<div class="screen"></div>';
+const pause='<button class="pause circle"></button>';
+const note='<span role="status" class="note" hidden></span>';
+const views='<div class="switches"></div>';
+const hint=`<span class="hint">${svg('both')}<span data-en="Drag to switch views">横拖切换视角</span></span>`;
+for(const [i,root] of all('.stage').entries()){
+ const story=stories[i];
+ root.insertAdjacentHTML('afterbegin',screen+'<canvas aria-hidden="true"></canvas><div class="halo"></div>');
+ $('.copy',root).insertAdjacentHTML('beforeend',`<div class="actions"><button class="primary">${svg('play')}<span data-en="Enter world">进入世界</span></button>${hint}</div>${note}`);
+ root.insertAdjacentHTML('beforeend',`<div class="controls"><a class="next" href="${story.next}"><span class="circle">${svg('down')}</span><span></span></a><div class="rail">${views}${pause}</div></div>`);
+ const p=new Player(root,story);
+ $('.primary',root).onclick=()=>openPlayer(p);
+ sections.push(p);
+}
+$('.phone').innerHTML=`<img class="aside" alt=""><img class="aside" alt="">${screen}${pause}<button class="primary"><span data-en="Open feed">进入漫游</span>${svg('up')}</button>${note}`;
+$('.places').innerHTML=places.map((place,i)=>`<button><span class="number">0${i+1}</span><span class="name"></span></button>`).join('');
+const feed=new Player($('.phone'),places[0]);sections.push(feed);
+$('.phone .primary').onclick=()=>openPlayer(feed);
+all('.places button').forEach((b,i)=>b.onclick=()=>changePlace(i));
+function changePlace(i){feed.setPlace(tri(i));if(expanded?.feed)expanded.setPlace(tri(i))}
+function openPlayer(p,index=p.index,start=p.video.currentTime){
+ const isFeed=p.feed;
+ theater.classList.toggle('feedPlayer',isFeed);
+ theater.innerHTML=isFeed?
+  `<div class="pager"><button class="prev circle" aria-label="上一站" data-label="Previous place">${svg('down')}</button><span class="now"></span><button class="after circle" aria-label="下一站" data-label="Next place">${svg('down')}</button></div>${screen}${pause}${views}<small data-en="Swipe sideways for views · Up or down for places">左右换机位 · 上下换地点</small>${note}`:
+  `<h3 class="now"></h3>${screen}<div class="scrub">${pause}<input type="range" min="0" step=".01" value="0"><span class="time"></span></div>${views}${note}`;
+ dialog.showModal();sections.forEach(item=>item.refresh());
+ expanded=new Player(theater,p.story,true,index,start);
+ expanded.origin=p;
+ if(isFeed){
+   $('.prev',theater).onclick=()=>changePlace(feed.place-1);
+   $('.after',theater).onclick=()=>changePlace(feed.place+1);
+ }
+ translate();
+}
+$('.close').onclick=()=>dialog.close();
+dialog.onclose=()=>{
+ const p=expanded;
+ if(!p)return;
+ const t=p.video.currentTime;
+ players.delete(p);p.clear();p.switches.removeEventListener('click',p.choose);
+ expanded=null;theater.innerHTML='';
+ p.origin.show(p.index,t);sections.forEach(item=>item.refresh());
+};
+$('.tracks').innerHTML=stories[1].files.map((name,i)=>`<button>${[1,6,10,15,21,28].map(s=>`<img alt="" src="media/${name}-${s}.jpg">`).join('')}<span data-en="${stories[1].views[i][1]} ↗">${stories[1].views[i][0]} ↗</span></button>`).join('');
+all('.tracks button').forEach((b,i)=>b.onclick=()=>openPlayer(sections[1],i,10));
+function translate(){
+ document.documentElement.lang=english?'en':'zh-CN';
+ document.title='Open World — '+text(['同一个世界，你想从哪里看？','One world. Whose eyes?']);
+ all('[data-en]').forEach(el=>{el.dataset.zh??=el.innerHTML;el.innerHTML=english?el.dataset.en:el.dataset.zh});
+ all('[data-label]').forEach(el=>{el.dataset.cn??=el.getAttribute('aria-label');el.setAttribute('aria-label',english?el.dataset.label:el.dataset.cn)});
+ all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===document.documentElement.lang));
+ players.forEach(p=>p.labels());
+}
+all('[data-lang]').forEach(b=>b.onclick=()=>{english=b.dataset.lang==='en';translate()});
+const menu=$('.hamburger');
+function toggleMenu(on){$('header').classList.toggle('open',on);menu.setAttribute('aria-expanded',on)}
+menu.onclick=()=>toggleMenu(!$('header').classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')toggleMenu(false);
+ if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ const p=expanded||sections.find(item=>{
+   const r=item.root.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5;
+ });
+ if(!p)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();p.show(tri(p.index+(e.key==='ArrowLeft'?-1:1)));
+ }
+ if(expanded?.feed&&['ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();changePlace(feed.place+(e.key==='ArrowUp'?-1:1));
+ }
+});
+document.addEventListener('visibilitychange',()=>players.forEach(p=>p.refresh()));
+motion.addEventListener('change',()=>players.forEach(p=>{p.paused=motion.matches;p.refresh()}));
+translate();

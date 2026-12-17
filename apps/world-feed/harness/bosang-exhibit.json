@@ -1,0 +1,44 @@
+{
+  "version": "bosang-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "手绘伞面",
+      "frame": 1
+    },
+    {
+      "id": "exhibit2",
+      "text": "晾伞庭院",
+      "frame": 145
+    },
+    {
+      "id": "exhibit0",
+      "text": "落笔处",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "看细竹骨把纸面撑开。"
+    ],
+    [
+      145,
+      288,
+      "exhibit2",
+      "在庭院里仰头看彩伞层叠。"
+    ],
+    [
+      289,
+      432,
+      "exhibit0",
+      "选一朵花，给纸面添上花瓣。"
+    ]
+  ]
+}

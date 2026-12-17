@@ -1,0 +1,44 @@
+{
+  "version": "bosang-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls3",
+      "text": "竹骨架",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "手绘伞面",
+      "frame": 145
+    },
+    {
+      "id": "stalls0",
+      "text": "落笔处",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls3",
+      "绕到工作台背后看竹条汇到伞心。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "看细竹骨把纸面撑开。"
+    ],
+    [
+      289,
+      432,
+      "stalls0",
+      "选一朵花，给纸面添上花瓣。"
+    ]
+  ]
+}

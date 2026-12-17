@@ -1,0 +1,44 @@
+{
+  "version": "matatu-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "彩绘车头",
+      "frame": 1
+    },
+    {
+      "id": "exhibit2",
+      "text": "座舱音响",
+      "frame": 145
+    },
+    {
+      "id": "exhibit0",
+      "text": "驾驶台",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "从前挡风玻璃看到路线牌和手绘车身。"
+    ],
+    [
+      145,
+      288,
+      "exhibit2",
+      "从座椅间回头看车尾的扬声器。"
+    ],
+    [
+      289,
+      432,
+      "exhibit0",
+      "试着打开车内灯带。"
+    ]
+  ]
+}

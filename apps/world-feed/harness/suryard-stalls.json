@@ -1,0 +1,44 @@
+{
+  "version": "suryard-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls3",
+      "text": "海湾",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "船艏",
+      "frame": 145
+    },
+    {
+      "id": "stalls0",
+      "text": "拼接处",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls3",
+      "跨过船台远望水湾和岸上的塔。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "绕到船艏看起翘的龙骨。"
+    ],
+    [
+      289,
+      432,
+      "stalls0",
+      "添上新木板，看看船体轮廓。"
+    ]
+  ]
+}

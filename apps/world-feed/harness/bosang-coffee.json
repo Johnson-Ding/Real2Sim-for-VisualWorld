@@ -1,0 +1,44 @@
+{
+  "version": "bosang-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "晾伞庭院",
+      "frame": 1
+    },
+    {
+      "id": "coffee3",
+      "text": "竹骨架",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "落笔处",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "在庭院里仰头看彩伞层叠。"
+    ],
+    [
+      145,
+      288,
+      "coffee3",
+      "绕到工作台背后看竹条汇到伞心。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "选一朵花，给纸面添上花瓣。"
+    ]
+  ]
+}

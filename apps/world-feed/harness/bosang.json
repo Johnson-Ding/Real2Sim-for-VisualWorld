@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "bosang-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "手绘伞面",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.49942803504861033,
+        0.5136106269279974
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "看细竹骨把纸面撑开。"
+        ],
+        [
+          145,
+          288,
+          "exhibit2",
+          "在庭院里仰头看彩伞层叠。"
+        ],
+        [
+          289,
+          432,
+          "exhibit0",
+          "选一朵花，给纸面添上花瓣。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "晾伞庭院",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.5205106313292566,
+        0.4504328843194855
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "在庭院里仰头看彩伞层叠。"
+        ],
+        [
+          145,
+          288,
+          "coffee3",
+          "绕到工作台背后看竹条汇到伞心。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "选一朵花，给纸面添上花瓣。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "竹骨架",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.49371533411183016,
+        0.5180619761662916
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls3",
+          "绕到工作台背后看竹条汇到伞心。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "看细竹骨把纸面撑开。"
+        ],
+        [
+          289,
+          432,
+          "stalls0",
+          "选一朵花，给纸面添上花瓣。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "手绘伞面",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 145,
+      "text": "晾伞庭院",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit0",
+      "frame": 289,
+      "text": "落笔处",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "晾伞庭院",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee3",
+      "frame": 145,
+      "text": "竹骨架",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "落笔处",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 1,
+      "text": "竹骨架",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "手绘伞面",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 289,
+      "text": "落笔处",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

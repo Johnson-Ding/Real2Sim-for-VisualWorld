@@ -1,0 +1,44 @@
+{
+  "version": "ipanema-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls3",
+      "text": "遮阳伞下",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "海滩球场",
+      "frame": 145
+    },
+    {
+      "id": "stalls0",
+      "text": "球门前",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls3",
+      "在条纹伞下看球场。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "踩着沙纹，向橙色球门靠近。"
+    ],
+    [
+      289,
+      432,
+      "stalls0",
+      "跟着足球看球网后的双峰。"
+    ]
+  ]
+}

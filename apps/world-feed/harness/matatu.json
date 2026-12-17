@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "matatu-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "彩绘车头",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.5252005291272838,
+        0.524038320314894
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "从前挡风玻璃看到路线牌和手绘车身。"
+        ],
+        [
+          145,
+          288,
+          "exhibit2",
+          "从座椅间回头看车尾的扬声器。"
+        ],
+        [
+          289,
+          432,
+          "exhibit0",
+          "试着打开车内灯带。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "座舱音响",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.49581402791063967,
+        0.5023018849861718
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "从座椅间回头看车尾的扬声器。"
+        ],
+        [
+          145,
+          288,
+          "coffee3",
+          "从侧面看原创 JUA 图案和喷漆罐。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "试着打开车内灯带。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "喷绘工位",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.3864554014910146,
+        0.5323773030377944
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls3",
+          "从侧面看原创 JUA 图案和喷漆罐。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "从前挡风玻璃看到路线牌和手绘车身。"
+        ],
+        [
+          289,
+          432,
+          "stalls0",
+          "试着打开车内灯带。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "彩绘车头",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 145,
+      "text": "座舱音响",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit0",
+      "frame": 289,
+      "text": "驾驶台",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "座舱音响",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee3",
+      "frame": 145,
+      "text": "喷绘工位",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "驾驶台",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 1,
+      "text": "喷绘工位",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "彩绘车头",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 289,
+      "text": "驾驶台",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

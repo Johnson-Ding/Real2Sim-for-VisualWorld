@@ -1,0 +1,44 @@
+{
+  "version": "ipanema-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "海滩球场",
+      "frame": 1
+    },
+    {
+      "id": "exhibit2",
+      "text": "浪花边",
+      "frame": 145
+    },
+    {
+      "id": "exhibit0",
+      "text": "球门前",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "踩着沙纹，向橙色球门靠近。"
+    ],
+    [
+      145,
+      288,
+      "exhibit2",
+      "沿着白色浪线看向西端的双峰。"
+    ],
+    [
+      289,
+      432,
+      "exhibit0",
+      "跟着足球看球网后的双峰。"
+    ]
+  ]
+}

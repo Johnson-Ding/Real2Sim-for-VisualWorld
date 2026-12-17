@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "tabletop-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "上站",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.5904850974105887,
+        0.5324742302871933
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "顺着索道看圆形轿厢靠近山顶。"
+        ],
+        [
+          145,
+          288,
+          "exhibit2",
+          "在车厢里看海湾与山城。"
+        ],
+        [
+          289,
+          432,
+          "exhibit0",
+          "在护栏旁俯瞰大西洋。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "缆车窗边",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.5071756723990782,
+        0.6193939595325387
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "在车厢里看海湾与山城。"
+        ],
+        [
+          145,
+          288,
+          "coffee3",
+          "在岩石和灌木间回望缆车站。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "在护栏旁俯瞰大西洋。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "山顶栈道",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.5710129939976378,
+        0.480999395412384
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls3",
+          "在岩石和灌木间回望缆车站。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "顺着索道看圆形轿厢靠近山顶。"
+        ],
+        [
+          289,
+          432,
+          "stalls0",
+          "在护栏旁俯瞰大西洋。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "上站",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 145,
+      "text": "缆车窗边",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit0",
+      "frame": 289,
+      "text": "观景台",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "缆车窗边",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee3",
+      "frame": 145,
+      "text": "山顶栈道",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "观景台",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 1,
+      "text": "山顶栈道",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "上站",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 289,
+      "text": "观景台",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

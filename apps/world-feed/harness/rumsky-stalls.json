@@ -1,0 +1,44 @@
+{
+  "version": "rumsky-01",
+  "role": "stalls",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "stalls3",
+      "text": "余烬",
+      "frame": 1
+    },
+    {
+      "id": "stalls1",
+      "text": "砂岩峡谷",
+      "frame": 145
+    },
+    {
+      "id": "stalls0",
+      "text": "观星毯",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "stalls3",
+      "坐在低灯旁，等眼睛适应夜色。"
+    ],
+    [
+      145,
+      288,
+      "stalls1",
+      "看星河从两侧岩壁之间升起。"
+    ],
+    [
+      289,
+      432,
+      "stalls0",
+      "靠在织毯旁，抬头寻找银河。"
+    ]
+  ]
+}

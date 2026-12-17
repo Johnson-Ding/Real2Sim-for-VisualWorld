@@ -1,0 +1,44 @@
+{
+  "version": "ipanema-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "浪花边",
+      "frame": 1
+    },
+    {
+      "id": "coffee3",
+      "text": "遮阳伞下",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "球门前",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "沿着白色浪线看向西端的双峰。"
+    ],
+    [
+      145,
+      288,
+      "coffee3",
+      "在条纹伞下看球场。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "跟着足球看球网后的双峰。"
+    ]
+  ]
+}

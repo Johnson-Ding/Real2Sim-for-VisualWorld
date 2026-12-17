@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "suryard-01",
+  "time": "16:30",
+  "empty": "entry",
+  "fps": 24,
+  "frames": 432,
+  "captures": [
+    {
+      "id": "front",
+      "split": "train"
+    },
+    {
+      "id": "side",
+      "split": "test"
+    }
+  ],
+  "roles": [
+    {
+      "id": "exhibit",
+      "name": "船艏",
+      "age": 30,
+      "job": "向导",
+      "seed": 0,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.5478502536565407,
+        0.474964167141956
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "exhibit1",
+          "绕到船艏看起翘的龙骨。"
+        ],
+        [
+          145,
+          288,
+          "exhibit2",
+          "从船内看两侧木肋的弧线。"
+        ],
+        [
+          289,
+          432,
+          "exhibit0",
+          "添上新木板，看看船体轮廓。"
+        ]
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "肋骨间",
+      "age": 30,
+      "job": "向导",
+      "seed": 1,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.49479158135884854,
+        0.48675618250573216
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "coffee2",
+          "从船内看两侧木肋的弧线。"
+        ],
+        [
+          145,
+          288,
+          "coffee3",
+          "跨过船台远望水湾和岸上的塔。"
+        ],
+        [
+          289,
+          432,
+          "coffee0",
+          "添上新木板，看看船体轮廓。"
+        ]
+      ]
+    },
+    {
+      "id": "stalls",
+      "name": "海湾",
+      "age": 30,
+      "job": "向导",
+      "seed": 2,
+      "price": 1,
+      "look": "随行视角",
+      "anchor": [
+        0.79952346087022,
+        0.48481099552519175
+      ],
+      "lines": [
+        [
+          1,
+          144,
+          "stalls3",
+          "跨过船台远望水湾和岸上的塔。"
+        ],
+        [
+          145,
+          288,
+          "stalls1",
+          "绕到船艏看起翘的龙骨。"
+        ],
+        [
+          289,
+          432,
+          "stalls0",
+          "添上新木板，看看船体轮廓。"
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exhibit1",
+      "frame": 1,
+      "text": "船艏",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "frame": 145,
+      "text": "肋骨间",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "exhibit0",
+      "frame": 289,
+      "text": "拼接处",
+      "to": [
+        "exhibit"
+      ]
+    },
+    {
+      "id": "coffee2",
+      "frame": 1,
+      "text": "肋骨间",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee3",
+      "frame": 145,
+      "text": "海湾",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "coffee0",
+      "frame": 289,
+      "text": "拼接处",
+      "to": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "stalls3",
+      "frame": 1,
+      "text": "海湾",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls1",
+      "frame": 145,
+      "text": "船艏",
+      "to": [
+        "stalls"
+      ]
+    },
+    {
+      "id": "stalls0",
+      "frame": 289,
+      "text": "拼接处",
+      "to": [
+        "stalls"
+      ]
+    }
+  ]
+}

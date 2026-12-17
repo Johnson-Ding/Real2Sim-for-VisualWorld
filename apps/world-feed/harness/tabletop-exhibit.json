@@ -1,0 +1,44 @@
+{
+  "version": "tabletop-01",
+  "role": "exhibit",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "exhibit1",
+      "text": "上站",
+      "frame": 1
+    },
+    {
+      "id": "exhibit2",
+      "text": "缆车窗边",
+      "frame": 145
+    },
+    {
+      "id": "exhibit0",
+      "text": "观景台",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "exhibit1",
+      "顺着索道看圆形轿厢靠近山顶。"
+    ],
+    [
+      145,
+      288,
+      "exhibit2",
+      "在车厢里看海湾与山城。"
+    ],
+    [
+      289,
+      432,
+      "exhibit0",
+      "在护栏旁俯瞰大西洋。"
+    ]
+  ]
+}

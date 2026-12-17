@@ -1,0 +1,44 @@
+{
+  "version": "rumsky-01",
+  "role": "coffee",
+  "time": "16:30",
+  "fps": 24,
+  "frame": 432,
+  "observations": [
+    {
+      "id": "coffee2",
+      "text": "观星镜",
+      "frame": 1
+    },
+    {
+      "id": "coffee3",
+      "text": "余烬",
+      "frame": 145
+    },
+    {
+      "id": "coffee0",
+      "text": "观星毯",
+      "frame": 289
+    }
+  ],
+  "lines": [
+    [
+      1,
+      144,
+      "coffee2",
+      "走近三脚架，顺着镜筒看星星。"
+    ],
+    [
+      145,
+      288,
+      "coffee3",
+      "坐在低灯旁，等眼睛适应夜色。"
+    ],
+    [
+      289,
+      432,
+      "coffee0",
+      "靠在织毯旁，抬头寻找银河。"
+    ]
+  ]
+}

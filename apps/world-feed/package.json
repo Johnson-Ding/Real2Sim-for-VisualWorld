@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "python3 -B harness/build.py && vite build && node offline.mjs",
+    "offline": "python3 -B harness/build.py && OFFLINE=1 vite build && node offline.mjs",
+    "build": "python3 -B harness/build.py && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
