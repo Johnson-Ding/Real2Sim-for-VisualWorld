@@ -6,13 +6,19 @@ const tri=n=>(n+3)%3;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const dialog=$('dialog'), theater=$('.theater');
 const sections=[], players=new Set();
-let english=false, expanded=null;
+let english=true, expanded=null;
 const text=pair=>pair[english?1:0];
 const stories=[
- {title:['巴黎 · 1832','Paris · 1832'],files:['street','boy','sky'],views:[['沙威','Javert'],['伽弗洛什','Gavroche'],['屋顶','Rooftop']],next:'#tide',nextName:['下一个世界','Next world']},
- {title:['潮线医院 · 十七号','Tideline · No. 17'],files:['lin','xu','qiao'],views:[['林澄','Lin Cheng'],['许真','Xu Zhen'],['乔岸','Qiao An']],next:'#feed',nextName:['漫游 World Feed','Explore World Feed'],sync:true}
+ {title:['巴黎 · 1832','Paris · 1832'],files:['street','boy','sky'],views:[['沙威','Javert'],['伽弗洛什','Gavroche'],['屋顶','Rooftop']],next:'#feed',nextName:['进入 World Feed','World Feed']},
+ {title:['潮线医院 · 十七号','Tideline · No. 17'],files:['lin','xu','qiao'],views:[['艾琳','Erin'],['莱拉','Layla'],['乔岸','Qiao An']],sync:true,next:'#harness',nextName:['世界创作','World Build']}
 ];
 const places=[
+ {id:'ipanema',title:['里约 · 伊帕内玛','Rio · Ipanema'],city:['里约','Rio'],views:[['球门','Goal'],['沙滩','Beach'],['海浪','Surf']]},
+ {id:'rumsky',title:['约旦 · 瓦迪拉姆','Jordan · Wadi Rum'],city:['瓦迪拉姆','Wadi Rum'],views:[['观星','Stars'],['峡谷','Canyon'],['望远镜','Telescope']]},
+ {id:'matatu',title:['内罗毕 · 彩绘小巴','Nairobi · Matatu'],city:['内罗毕','Nairobi'],views:[['驾驶台','Cab'],['车头','Mural'],['音响','Speakers']]},
+ {id:'bosang',title:['清迈 · 博桑纸伞','Chiang Mai · Bo Sang'],city:['清迈','Chiang Mai'],views:[['落笔','Brush'],['伞面','Canopy'],['庭院','Yard']]},
+ {id:'suryard',title:['苏尔 · 木船坞','Sur · Dhow yard'],city:['苏尔','Sur'],views:[['拼接','Joint'],['船艏','Bow'],['肋骨','Ribs']]},
+ {id:'tabletop',title:['开普敦 · 桌山','Cape Town · Table Mountain'],city:['开普敦','Cape Town'],views:[['观景台','Lookout'],['上站','Station'],['缆车','Cable car']]},
  {id:'garden',title:['杭州 · 天目里','Hangzhou · OōEli'],views:[['慢看展','Art'],['喝咖啡','Coffee'],['逛市集','Market']]},
  {id:'market',title:['伦敦 · 博罗市场','London · Borough Market'],views:[['寻花','Flowers'],['喝咖啡','Coffee'],['逛市集','Market']]},
  {id:'bank',title:['伦敦 · 泰晤士河岸','London · Thames'],views:[['看画','Art'],['喝咖啡','Coffee'],['逛书摊','Books']]}
@@ -89,7 +95,7 @@ class Player{
  make(i){
    const file=this.story.files[i],wrap=document.createElement('div');
    wrap.className='shot';
-   wrap.innerHTML=`<img src="media/${file}.jpg" alt=""><video playsinline muted loop preload="none" aria-hidden="true"></video>`;
+   wrap.innerHTML=`<img src="${this.feed?'app/images/shot-':'media/'}${file}.jpg" alt=""><video playsinline muted loop preload="none" aria-hidden="true"></video>`;
    this.screen.append(wrap);
    const v=$('video',wrap);v.muted=true;
    v.playbackRate=this.feed||this.story.sync?1:.62;
@@ -100,10 +106,11 @@ class Player{
    v.onloadeddata=()=>{wrap.classList.add('ready');if(wrap===this.active)this.clock()};
    v.ontimeupdate=()=>{if(wrap===this.active)this.clock()};
    v.onerror=()=>{wrap.classList.remove('ready');if(wrap===this.active){this.fail=true;this.refresh()}};
-   v.src='media/'+file+'.mp4';
+   v.src=(this.feed?'app/video/':'media/')+file+'.mp4';
    return wrap;
  }
  show(i,start){
+   if(this.active)this.root.classList.remove('cover');
    const time=start??(this.story.sync?this.video?.currentTime:0)??0;
    if(this.active&&i!==this.index){
      this.video.pause();
@@ -149,9 +156,9 @@ class Player{
    }else if(!this.feed){
      $('.next span:last-child',this.root).textContent=text(story.nextName);
    }else{
-     all('.aside',this.root).forEach((el,i)=>el.src='media/'+story.files[tri(this.index+(i?1:-1))]+'.jpg');
+     all('.aside',this.root).forEach((el,i)=>el.src='app/images/shot-'+story.files[tri(this.index+(i?1:-1))]+'.jpg');
      all('.places button').forEach((el,i)=>{
-       el.setAttribute('aria-pressed',this.place===i);$('.name',el).textContent=text(places[i].title);
+       el.setAttribute('aria-pressed',this.place===i);$('.name',el).textContent=text(places[i].city||places[i].title);
      });
    }
    this.status();
@@ -165,6 +172,7 @@ class Player{
  status(){
    let label=text(this.fail?['重试加载','Retry video']:this.paused?['播放','Play']:['暂停','Pause']);
    this.pause.ariaLabel=label;this.pause.title=label;
+   this.pause.hidden=this.root.classList.contains('cover');
    this.pause.innerHTML=this.fail?'↻':svg(this.paused?'play':'pause');
    this.note.textContent=this.fail?text(['视频加载失败，已显示静帧','Video unavailable · Still frame']):'';
    this.note.hidden=!this.fail;
@@ -173,12 +181,12 @@ class Player{
  refresh(){
    const run=this.visible&&!document.hidden&&(this.full||!dialog.open)&&!this.paused&&!this.fail;
    const v=this.video;
-   if(run){
+   if(run&&!this.root.classList.contains("cover")){
      v.play().catch(err=>{
        if(v===this.video&&err.name==='NotAllowedError'){this.paused=true;this.status();this.dust?.run(false)}
      });
    }else v.pause();
-   this.dust?.run(run&&!motion.matches);this.status();
+   this.dust?.run(run&&!motion.matches&&!this.root.classList.contains('cover'));this.status();
  }
  setPlace(i){
    if(i===this.place)return;
@@ -197,8 +205,8 @@ const pause='<button class="pause circle"></button>';
 const note='<span role="status" class="note" hidden></span>';
 const views='<div class="switches"></div>';
 const hint=`<span class="hint">${svg('both')}<span data-en="Drag to switch views">横拖切换视角</span></span>`;
-for(const [i,root] of all('.stage').entries()){
- const story=stories[i];
+for(const root of all('.stage')){
+ const story=root.id==='tide'?stories[1]:stories[0];
  root.insertAdjacentHTML('afterbegin',screen+'<canvas aria-hidden="true"></canvas><div class="halo"></div>');
  $('.copy',root).insertAdjacentHTML('beforeend',`<div class="actions"><button class="primary">${svg('play')}<span data-en="Enter world">进入世界</span></button>${hint}</div>${note}`);
  root.insertAdjacentHTML('beforeend',`<div class="controls"><a class="next" href="${story.next}"><span class="circle">${svg('down')}</span><span></span></a><div class="rail">${views}${pause}</div></div>`);
@@ -207,11 +215,15 @@ for(const [i,root] of all('.stage').entries()){
  sections.push(p);
 }
 $('.phone').innerHTML=`<img class="aside" alt=""><img class="aside" alt="">${screen}${pause}<button class="primary"><span data-en="Open feed">进入漫游</span>${svg('up')}</button>${note}`;
-$('.places').innerHTML=places.map((place,i)=>`<button><span class="number">0${i+1}</span><span class="name"></span></button>`).join('');
+$('.places').innerHTML=places.map((place,i)=>`<button><img src="app/images/shot-${place.id}-0.jpg" alt=""><span class="name"></span></button>`).join('');
 const feed=new Player($('.phone'),places[0]);sections.push(feed);
 $('.phone .primary').onclick=()=>openPlayer(feed);
-all('.places button').forEach((b,i)=>b.onclick=()=>changePlace(i));
-function changePlace(i){feed.setPlace(tri(i));if(expanded?.feed)expanded.setPlace(tri(i))}
+all('.places button').forEach((b,i)=>b.onclick=()=>{
+ changePlace(i);
+ if($('.phone').getBoundingClientRect().bottom>innerHeight)
+   $('.phone').scrollIntoView({block:'center'});
+});
+function changePlace(i){const j=(i+places.length)%places.length;feed.setPlace(j);if(expanded?.feed)expanded.setPlace(j)}
 function openPlayer(p,index=p.index,start=p.video.currentTime){
  const isFeed=p.feed;
  theater.classList.toggle('feedPlayer',isFeed);
@@ -236,15 +248,34 @@ dialog.onclose=()=>{
  expanded=null;theater.innerHTML='';
  p.origin.show(p.index,t);sections.forEach(item=>item.refresh());
 };
-$('.tracks').innerHTML=stories[1].files.map((name,i)=>`<button>${[1,6,10,15,21,28].map(s=>`<img alt="" src="media/${name}-${s}.jpg">`).join('')}<span data-en="${stories[1].views[i][1]} ↗">${stories[1].views[i][0]} ↗</span></button>`).join('');
-all('.tracks button').forEach((b,i)=>b.onclick=()=>openPlayer(sections[1],i,10));
+const hospital=sections[0];
+const memories=[
+ ['父亲留下的十七号纸条还在我手里。','I still have my father’s ticket, number 17.'],
+ ['昨晚，我把一个作废的号码排回了队里。','Last night I put a cancelled number back in the queue.'],
+ ['维修终端显示，十七号门早已断电。','My terminal says door 17 has no power.']
+];
+let role=0;
+function selectRole(i){
+ role=i;
+ all('#roles button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('#recall').textContent=text(memories[i]);
+ $('#sample img').src='media/'+hospital.story.files[i]+'-10.jpg';
+}
+hospital.story.views.forEach(([cn,en],i)=>{
+ const pick=document.createElement('button');
+
+ pick.textContent=cn;pick.dataset.en=en;
+ pick.onclick=()=>selectRole(i);
+ $('#roles').append(pick);
+});
+$('#sample').onclick=()=>openPlayer(hospital,role,10);
 function translate(){
  document.documentElement.lang=english?'en':'zh-CN';
  document.title='Open World — '+text(['同一个世界，你想从哪里看？','One world. Whose eyes?']);
  all('[data-en]').forEach(el=>{el.dataset.zh??=el.innerHTML;el.innerHTML=english?el.dataset.en:el.dataset.zh});
  all('[data-label]').forEach(el=>{el.dataset.cn??=el.getAttribute('aria-label');el.setAttribute('aria-label',english?el.dataset.label:el.dataset.cn)});
  all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===document.documentElement.lang));
- players.forEach(p=>p.labels());
+ selectRole(role);players.forEach(p=>p.labels());
 }
 all('[data-lang]').forEach(b=>b.onclick=()=>{english=b.dataset.lang==='en';translate()});
 const menu=$('.hamburger');

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060606">
-<title>Open World — 同一个世界，你想从哪里看？</title>
+<title>Open World — One world. Whose eyes?</title>
 <link rel="icon" href="mark.svg">
-<link rel="preload" as="image" href="media/street.jpg">
+<link rel="preload" as="image" href="media/faces.jpg">
 <link rel="stylesheet" href="style.css">
 <script defer src="dust.js"></script>
 <script defer src="world.js"></script>
@@ -22,8 +22,8 @@
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></symbol>
 </svg>
 <header>
-<a href="#paris" class="brand"><img src="mark.svg" width="39" height="39" alt="">Open World</a>
-<nav><a href="#paris"><span data-en="Worlds">探索世界</span></a><a href="#feed">World Feed</a><a href="#harness">Harness</a></nav>
+<a href="#tide" class="brand"><img src="mark.svg" width="39" height="39" alt="">Open World</a>
+<nav><a href="#tide">World Explore</a><a href="#harness">World Build</a><a href="#paris" data-en="Multi-view">多视角一致性</a><a href="#feed">World Feed</a></nav>
 <div class="tools"><a class="demo" href="./app/" data-en="Try the app ↗">体验 App ↗</a>
 <div class="language"><button data-lang="zh-CN">中</button><i>/</i><button data-lang="en">EN</button></div>
 <a class="git" href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld" target="_blank" rel="noopener">GitHub <svg><use href="#up"/></svg></a>
@@ -31,44 +31,51 @@
 </div>
 </header>
 <main>
-<section id="paris" class="stage">
+<section id="tide" class="stage cover">
 <div class="copy">
-<div class="scene"><span>WORLD 01</span><b></b><span data-en="Paris · 1832">巴黎 · 1832</span></div>
-<h1 data-en="Build a world.<br>Choose your eyes.">创造一个世界，<br>从谁的眼睛看？</h1><p data-en="Author with Harness. Explore with World Feed.">用 Harness 创作世界，在 World Feed 切换视角。</p>
+<div class="scene"><span>01</span><b></b><span>World Explore</span></div>
+<h1 data-en="Welcome to a<br>Brave New World.">欢迎来到<br>美丽新世界。</h1>
+<p data-en="Three people hear the same chime.<br>Who do you want to be?">三个人同时听见了叫号声。<br>你希望成为谁？</p>
 </div>
 </section>
-<section id="tide" class="stage">
+<section id="harness">
+<div class="intro">
+<div class="scene"><span>02</span><b></b><span>World Harness</span></div>
+<h2>World Build</h2>
+<p data-en="Write one history. Render many viewpoints.<br><br>World Harness stores the scene, events and private memories separately. Switch characters at 00:10. The same number lights up, but only one person knows the door has no power.">创作者只写一次「十七号亮起」。World Harness 根据观众选的人物和时刻，从多层世界记忆中取出他能看见、听见和记得的事，再用机位、动作与声音引导视频生成。</p>
+<a href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/skills/open-world" target="_blank" rel="noopener" class="primary"><span data-en="Explore the Harness">查看创作工具</span><svg><use href="#up"/></svg></a>
+</div>
+<div class="flow">
+<div class="node"><div>User View<small data-en="Character + time">人物与时刻</small></div><div id="roles"></div></div>
+<div class="memory">
+<div class="caption">World Memory <span>00:10</span></div>
+<div><small data-en="01 · Space">空间</small><span data-en="Tideline Hospital · Waiting hall">潮线医院 · 候诊大厅</span></div>
+<div><small data-en="02 · Events">共同事件</small><span data-en="Two tones. Number 17 lights up.">双音响起，叫号屏亮起 17。</span></div>
+<div class="private"><small data-en="03 · Private">个人记忆</small><span aria-live="polite" id="recall"></span></div>
+</div>
+<div class="filter"><b data-en="POV filter">视角筛选</b><span data-en="Keep only what this person sees, hears and knows.">只保留此人所见、所闻、所知。</span></div>
+<div class="node"><div>Video Gen<small data-en="Camera + motion + sound">机位、动作与声音</small></div><button id="sample"><img alt=""><span data-en="Preview">播放样片</span><svg><use href="#play"/></svg></button></div>
+</div>
+</section>
+<section id="paris" class="stage">
 <div class="copy">
-<div class="scene"><span>WORLD 02</span><b></b><span data-en="Tideline Hospital · 2149">潮线医院 · 2149</span></div>
-<h2 data-en="Number 17.<br>Who called it?">十七号，<br>是谁叫的号？</h2>
-<p data-en="The door has no power. Three people hear the same chime.">门早就断了电。三个人，却同时听见了叫号声。</p>
+<div class="scene"><span>03</span><b></b><span data-en="World Harness · Case study">World Harness · 核心案例</span></div>
+<h2 data-en="Witness Paris">见证巴黎</h2>
+<p data-en="Paris, 1832. Switch between Javert, Gavroche and the rooftops. Follow the same barricade and façades across all three views.">1832 年，《悲惨世界》里的巴黎。<br>切换沙威、伽弗洛什和屋顶视角，对照同一座街垒与两侧的楼房，看空间如何在不同镜头里保持一致。</p>
 </div>
 </section>
 <section id="feed">
 <div class="intro">
-<div class="scene"><span>03</span><b></b><span data-en="Explore places">地点漫游</span></div>
+<div class="scene"><span>04</span><b></b><span data-en="9 worlds · 27 views">9 个世界 · 27 个视角</span></div>
 <h2>World Feed</h2>
-<p data-en="Swipe up for a new world, sideways for another view. Generate a new shot in a 3D scene.">上下滑换世界，左右滑换视角。<br>想再多看一眼？在三维场景里生成新镜头。</p>
+<p data-en="Start at a random angle. Swipe vertically between worlds or sideways between views. Enter 3D to generate another shot.">每次从随机视角进入。上下滑换世界，左右滑换视角。想看更多，进入 3D 生成一段新镜头。</p>
 <div class="places"></div><a href="./app/" class="primary demo" data-en="Explore the feed ↗">打开世界视频流 ↗</a><br>
 <a class="textlink" href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/apps/world-feed" target="_blank" rel="noopener"><span data-en="World Feed on GitHub">查看 World Feed 源码</span> <svg><use href="#up"/></svg></a>
 </div>
 <div class="phones"><div class="phone"></div></div>
 </section>
-<section id="harness">
-<div class="intro">
-<div class="scene"><span>04</span><b></b><span data-en="For creators">创作工具</span></div>
-<h2>Open World<br>Harness</h2>
-<p data-en="Write an event into a WorldPack. Give each character a camera and a timeline of what they can see and hear.">把一次叫号写进 WorldPack。用七个 Skills 把剧本、场景和表演放在同一条时间线上，让每个人只看到自己亲历的那一刻。</p>
-<a href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld" target="_blank" rel="noopener" class="primary"><span data-en="Build on GitHub">在 GitHub 开始创作</span><svg><use href="#up"/></svg></a>
-</div>
-<div class="timeline">
-<div class="caption"><span>WorldPack &nbsp; / &nbsp; 017</span><span>12 FPS</span></div>
-<div class="tracks"></div>
-<div class="caption"><span data-en="Frame 121 · The chime">第 121 帧 · 叫号</span><span>00:10.00</span></div>
-</div>
-</section>
 </main>
-<footer><a class="brand" href="#paris"><img src="mark.svg" width="32" height="32" alt="">Open World</a><small data-en="Scenes use pre-rendered clips. Particles run in your browser.">案例使用预渲染片段，粒子动效由浏览器绘制。</small><a href="#paris"><span data-en="Top">回到顶部</span><svg><use href="#down"/></svg></a></footer>
+<footer><a class="brand" href="#tide"><img src="mark.svg" width="32" height="32" alt="">Open World</a><small data-en="Scenes use pre-rendered clips. Particles run in your browser.">案例使用预渲染片段，粒子动效由浏览器绘制。</small><a href="#tide"><span data-en="Top">回到顶部</span><svg><use href="#down"/></svg></a></footer>
 <dialog aria-label="世界播放器" data-label="World player"><button class="close circle" aria-label="关闭" data-label="Close"><svg><use href="#cross"/></svg></button><div class="theater"></div></dialog>
 </body>
 </html>
