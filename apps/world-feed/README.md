@@ -1,6 +1,8 @@
 # World Feed · 分发世界
 
-打开即播放。上下滑进入另一个世界，左右滑看同一地点的不同机位，点「进入 3D」自由探索。
+打开即播放。上下滑进入另一个世界，左右滑看同一地点的不同机位，点右侧 3D 图标自由探索。
+
+[![四向滑动预览](docs/world-feed.gif)](https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/apps/world-feed/docs/world-feed.mp4)
 
 [下载四向滑动与 3D 实录](https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/apps/world-feed/docs/world-feed.mp4) · [查看九段视频](public/video) · [创作端 Open World Harness](https://github.com/Johnson-Ding/open-world-harness)
 

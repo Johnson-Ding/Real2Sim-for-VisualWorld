@@ -1,5 +1,19 @@
 # Open World Harness · 见证同一个世界
 
+从同一段历史生成多个人物视角，再用四向滑动探索不同世界。点击动态预览打开完整 MP4。
+
+<table>
+<tr>
+<td align="center" ><a href="https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/docs/paris.mp4"><img src="docs/paris.gif" width="560" alt="见证巴黎 动态预览"><br><strong>▶ 见证巴黎</strong>　01:59</a></td>
+<td align="center" rowspan="2"><a href="https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/apps/world-feed/docs/world-feed.mp4"><img src="apps/world-feed/docs/world-feed.gif" width="300" alt="世界视频流 动态预览"><br><strong>▶ 世界视频流</strong>　00:22</a></td>
+</tr>
+<tr>
+<td align="center" ><a href="https://raw.githubusercontent.com/Johnson-Ding/open-world-harness/main/docs/seventeen.mp4"><img src="docs/seventeen.gif" width="560" alt="十七号 动态预览"><br><strong>▶ 十七号</strong>　00:22.5</a></td>
+</tr>
+</table>
+
+《见证巴黎》呈现街垒上的多条人物线。《十七号》展示高斯进场、选人和模拟付费。世界视频流展示上下换世界、左右换机位以及进入 3D。演示视频仅供观看，代码许可不涵盖影片及音轨。
+
 把共享事件写入 WorldPack，按人物的视线与知识分发不同的故事。用 Blender 固定空间、表演和时间，再按观看需求选择渲染方式。本版以原创《潮线医院·十七号》为可执行样例。当前世界按预编排时间轴播放，未实现自治人物实时推演。
 
 ## 两个应用场景

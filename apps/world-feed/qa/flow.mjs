@@ -2,12 +2,12 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
-const b=await chromium.launch({channel:'chrome',args:['--enable-gpu','--use-angle=metal','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
+const b=await chromium.launch({channel:'chrome',args:['--window-size=390,844','--force-device-scale-factor=1','--enable-gpu','--use-angle=metal','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
 const mode=process.argv[2]||'flow',width=+process.argv[3]||390,height=width===320?640:width===390?844:950,desktop=width>500
 const url=process.env.WORLD_URL || 'http://127.0.0.1:5292/'
 const log={mode,chrome:b.version(),width,height,errors:[],external:[],cases:[]}
 const record=!desktop&&width===390&&['flow','desk','shop'].includes(mode)
-const size={width,height},ctx=await b.newContext({isMobile:!record&&!desktop,hasTouch:!desktop,viewport:size,...record?{recordVideo:{dir:'evidence',size}}:{}})
+const size={width,height},ctx=await b.newContext({isMobile:!record&&!desktop,hasTouch:!desktop,viewport:size,deviceScaleFactor:1,...record?{recordVideo:{dir:'evidence',size}}:{}})
 const p=await ctx.newPage()
 const cdp=await ctx.newCDPSession(p)
 p.on('pageerror',e=>log.errors.push(e.message))
