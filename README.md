@@ -2,6 +2,13 @@
 
 把共享事件写入 WorldPack，按人物的视线与知识分发不同的故事。用 Blender 固定空间、表演和时间，再按观看需求选择渲染方式。本版以原创《潮线医院·十七号》为可执行样例。当前世界按预编排时间轴播放，未实现自治人物实时推演。
 
+## 两个应用场景
+
+- **创作世界**。本仓库将同一事件编排成三条人物视角，用 Blender 和静态高斯生成开场，再接入模拟选人付费。
+- **分发世界**。[World Feed](https://github.com/Johnson-Ding/world-feed) 复用 WorldPack 轨道校验，在全屏视频中上下换世界、左右换机位，并可进入 Three.js 场景。[下载交互实录](https://github.com/Johnson-Ding/world-feed/releases/download/v0.1.0/world-feed.mp4)
+
+两个样例分别演示人物叙事和地点探索。当前共享数据验证逻辑，视频需各自构建。原创代码采用 [MIT](LICENSE)，第三方依赖和外部素材各自遵循原许可。
+
 ## 从这里开始
 
 在仓库根目录让 Agent 读取 [open-world](skills/open-world/SKILL.md)。例如「先读 open-world，把这份剧本拆成三个人物各自能见证的事件。先给我来源和主视图，再做 Blender」。所有脚本使用可信本地输入。Python 3.12，无需 GPU 即可运行以下检查。不要开启 Python 优化模式。
