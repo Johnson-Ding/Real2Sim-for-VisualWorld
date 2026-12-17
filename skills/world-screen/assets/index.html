@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>$title · $place</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="cover">
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 29" width="35" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10 Q6 3 12 10 T24 10 T37 10 M1 16 Q6 9 12 16 T24 16 T37 16 M1 22 Q6 15 12 22 T24 22 T37 22"/></svg> $place<span> / </span>$title</div>
+ <button id="audio" aria-label="静音"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path class="cross" d="M16 9l6 6m-6 0 6-6"/></svg><span>声音开</span></button>
+</header>
+<section id="stage">
+ <video playsinline disablepictureinpicture preload="metadata" id="intro" poster="media/cover.jpg" src="media/intro.mp4"></video>
+ <img id="room" alt="留观区的门、分诊台和候诊椅" src="media/empty.jpg" hidden>
+ <div id="cover">
+  <div class="eyebrow">$clock</div>
+  <h1>$title</h1><p>$subtitle</p>
+  <button class="primary" id="start">▶　进入$place</button>
+  <small>开场 15 秒　·　随后选择视角</small>
+ </div>
+ <div id="transport" hidden><button id="pause" aria-label="暂停开场">Ⅱ</button><div id="track"><i></i></div><time>00:00 / 00:15</time></div>
+ <section id="choice" hidden>
+  <div id="question"><small>$longclock</small><h2>从谁的视角开始？</h2></div>
+  <div id="spots"></div>
+ </section>
+</section>
+<div id="list" hidden></div>
+<footer><div>测试模式 · 不会真实收费<span id="source">预渲染回放</span></div><button id="again" hidden>↻　重看开场</button></footer>
+<div id="notice" role="alert"></div>
+</main>
+<dialog id="detail">
+ <form method="dialog"><button class="x" aria-label="关闭">×</button></form>
+ <small id="kind">单人视角　 /　 00:30</small>
+ <h2 id="person"></h2>
+ <p id="hook"></p>
+ <div id="bill"><span>本次解锁</span><strong>US$$9</strong></div>
+ <p id="terms"></p>
+ <div id="status" role="status"></div>
+ <button class="primary" id="pay"></button>
+ <form method="dialog"><button id="cancel">取消</button></form>
+</dialog>
+<dialog id="cinema">
+ <div id="screenhead"><b id="watching"></b><button id="back">←　返回选人</button></div>
+ <video playsinline id="film" controls controlslist="nodownload" disablepictureinpicture></video>
+ <p id="filmnote"></p>
+</dialog>
+<script src="app.js"></script>
+</body></html>

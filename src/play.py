@@ -1,0 +1,8 @@
+lin=rig('lin',1.68,'female',.17,'male_casualsuit01','shoes02','short03',(3.1,.42,.33))
+xu=rig('xu',1.63,'female',.46,'female_casualsuit01','shoes06','ponytail01',None)
+qiao=rig('qiao',1.81,'male',.04,'male_worksuit01','shoes03','short01',None)
+uniforms()
+ease()
+trimcards()
+exec(open('src/finish.py').read())
+exec(compile(Path('src/action.py').read_text(),'action.py','exec'))
