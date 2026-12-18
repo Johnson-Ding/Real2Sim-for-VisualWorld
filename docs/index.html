@@ -7,10 +7,10 @@
 <title>Open World — One world. Whose eyes?</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="image" href="media/hall.jpg">
-<link rel="stylesheet" href="style.css?v=runtime1">
+<link rel="stylesheet" href="style.css?v=atlas1">
 <script defer src="dust.js"></script>
 <script defer src="runtime.js"></script>
-<script defer src="world.js?v=runtime1"></script>
+<script defer src="world.js?v=atlas1"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -76,11 +76,21 @@
 <div class="intro">
 <div class="scene"><span>04</span><b></b><span data-en="9 worlds · 27 views">9 个世界 · 27 个视角</span></div>
 <h2>World Feed</h2>
-<p data-en="Start at a random angle. Swipe vertically between worlds or sideways between views. Enter 3D to generate another shot.">每次从随机视角进入。上下滑换世界，左右滑换视角。想看更多，进入 3D 生成一段新镜头。</p>
-<div class="places"></div><a href="./app/" class="primary demo" data-en="Explore the feed ↗">打开世界视频流 ↗</a><br>
-<a class="textlink" href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/apps/world-feed" target="_blank" rel="noopener"><span data-en="World Feed on GitHub">查看 World Feed 源码</span> <svg><use href="#up"/></svg></a>
+<h3 data-en="Go anywhere.<br>See through anyone.">想去哪里，就去哪里。<br>换双眼睛，再看一次。</h3>
+<p data-en="Wander from Rio’s beaches to the night sky over Wadi Rum. Pick a place, step inside and see it from a different point of view.">从里约的沙滩到瓦迪拉姆的星空，随手滑到一个地方，走进去，换个视角再看看。</p>
+<div class="atlas" aria-hidden="true"><img src="land.svg" alt=""><svg viewBox="0 0 720 294"><path/></svg></div>
+<div class="feedLinks"><a href="./app/" class="primary demo" data-en="Explore the feed ↗">打开世界视频流 ↗</a>
+<a class="textlink" href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/apps/world-feed" target="_blank" rel="noopener">GitHub <svg><use href="#up"/></svg></a></div>
 </div>
-<div class="phones"><div class="phone"></div></div>
+<div class="gallery">
+<div class="fan" role="group" aria-label="选择世界" data-label="Select a world"></div>
+<div class="travel">
+<button class="circle back" aria-label="上一个地点" data-label="Previous place"><svg><use href="#down"/></svg></button>
+<div class="destination" aria-live="polite"></div>
+<button class="circle forward" aria-label="下一个地点" data-label="Next place"><svg><use href="#down"/></svg></button>
+</div>
+<div class="instruction"><button class="freeze"></button><span data-en="Swipe to browse · Tap center to enter">左右滑动浏览 · 点中央进入</span></div>
+</div>
 </section>
 </main>
 <footer><a class="brand" href="#tide"><img src="mark.svg" width="32" height="32" alt="">Open World</a><small data-en="Scenes use pre-rendered clips. Particles run in your browser.">案例使用预渲染片段，粒子动效由浏览器绘制。</small><a href="#tide"><span data-en="Top">回到顶部</span><svg><use href="#down"/></svg></a></footer>
