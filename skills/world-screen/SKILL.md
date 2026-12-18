@@ -1,6 +1,6 @@
 ---
 name: world-screen
-description: 构建潮线医院 V3 中文三视角播放器，首轮播完 15 秒入场才选人，每视角模拟 US$9，支持单人回看、退款与本机异步生成。
+description: Build a viewpoint selector and test simulated purchases and video jobs for a WorldPack. 构建潮线医院 V3 中文三视角播放器，首轮播完 15 秒入场才选人，每视角模拟 US$9，支持单人回看、退款与本机异步生成。
 ---
 从 WorldPack 根运行。先用 world-stage 校验时基、每人公开悬念、锚点与金额。按[订单](references/orders.md)绑定服务端版本。需要模板时在空 site 执行 `python3 skills/world-screen/scripts/scaffold.py pack.json`，补入 media 下的 intro.mp4、cover.jpg、empty.jpg 及三条以角色 ID 命名的 MP4。新世界同步更新应用存储前缀、版式和摘要。
 

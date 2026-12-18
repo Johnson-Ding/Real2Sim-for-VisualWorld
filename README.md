@@ -1,6 +1,24 @@
-# Real2Sim for Visual World
+# Real2Sim for Visual World · Open World Harness & World Feed
 
 [进入官网](https://johnson-ding.github.io/Real2Sim-for-VisualWorld/)　·　[直接体验 World Feed](https://johnson-ding.github.io/Real2Sim-for-VisualWorld/app/)　·　[创作工具](skills/open-world/SKILL.md)
+
+## Build with your agent
+
+[Download World Harness ZIP](https://johnson-ding.github.io/Real2Sim-for-VisualWorld/world-harness.zip) · [Copy instructions on the website](https://johnson-ding.github.io/Real2Sim-for-VisualWorld/#harness) · [Browse all seven Agent Skills](https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/skills)
+
+Give your agent the extracted folder and this prompt.
+
+> Use Open World Harness. Read skills/open-world/SKILL.md and inspect the example pack. Run the preflight check, then turn my story into three viewpoints on one timeline. Preserve the example and show me what each character knows before rendering.
+
+To discover the Skills with the Skills CLI, run
+
+```sh
+npx skills add Johnson-Ding/Real2Sim-for-VisualWorld --list
+```
+
+The source kit includes the seven Skills, their scripts, Blender scene builders, tests and a sample WorldPack. Keep them together. Installing just the entry Skill omits dependencies. The kit excludes the Feed app, footage, model weights and external tools. The full repository includes World Feed.
+
+下载解压后，把文件夹交给 Agent，指定读取 `skills/open-world/SKILL.md`。如未提供剧本，可先用随包的《十七号》验证三视角轨道。预检无需 GPU。
 
 **一段历史，可以有多少种看法？** 在街垒上听见枪声的人，和屋顶上看见人群散开的人，经历的是同一刻。我们想让创作者只编排一次事件，让观众自己决定站在哪里。
 

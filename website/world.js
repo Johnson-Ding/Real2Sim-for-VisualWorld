@@ -254,12 +254,14 @@ const memories=[
  ['昨晚，我把一个作废的号码排回了队里。','Last night I put a cancelled number back in the queue.'],
  ['维修终端显示，十七号门早已断电。','My terminal says door 17 has no power.']
 ];
+const runtime=createRuntime(hospital.story,motion,dialog);
 let role=0;
 function selectRole(i){
  role=i;
  all('#roles button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  $('#recall').textContent=text(memories[i]);
- $('#sample img').src='media/'+hospital.story.files[i]+'-10.jpg';
+ $('#observer').textContent=text(hospital.story.views[i]);
+ runtime.select(i,english);
 }
 hospital.story.views.forEach(([cn,en],i)=>{
  const pick=document.createElement('button');
@@ -268,7 +270,7 @@ hospital.story.views.forEach(([cn,en],i)=>{
  pick.onclick=()=>selectRole(i);
  $('#roles').append(pick);
 });
-$('#sample').onclick=()=>openPlayer(hospital,role,10);
+
 function translate(){
  document.documentElement.lang=english?'en':'zh-CN';
  document.title='Open World — '+text(['同一个世界，你想从哪里看？','One world. Whose eyes?']);
@@ -299,3 +301,20 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>players.forEach(p=>p.refresh()));
 motion.addEventListener('change',()=>players.forEach(p=>{p.paused=motion.matches;p.refresh()}));
 translate();
+
+const kitURL='https://johnson-ding.github.io/Real2Sim-for-VisualWorld/world-harness.zip';
+$('#copyAgent').onclick=async()=>{
+ const prompt=text([
+  `请使用 Open World Harness。下载 ${kitURL} 并解压到新目录。若无法下载，请使用我提供的解压文件夹。阅读 world-harness/skills/open-world/SKILL.md 并检查脚本，在 world-harness 根目录执行 python3 skills/open-world/scripts/preflight.py pack.json。保留示例，用我的剧本另建三视角时间线，列出公共事件和每人私有记忆。没有剧本就先展示示例的三条轨道。先不要启动渲染或付费服务。`,
+  `Use Open World Harness. Download ${kitURL} into a fresh directory and extract it, or use the extracted folder I provide. Read world-harness/skills/open-world/SKILL.md and inspect the scripts. From world-harness run python3 skills/open-world/scripts/preflight.py pack.json. Preserve the example. Turn my story into a separate timeline with three viewpoints, shared events and private memories. If I have not supplied a story, show me the three example tracks. Do not start rendering or paid services yet.`
+ ]);
+ const manual=$('#manual');
+ manual.hidden=true;
+ try{
+   await navigator.clipboard.writeText(prompt);
+   $('#copied').textContent=text(['已复制，粘贴到你的 Agent 即可。','Copied. Paste into your agent.']);
+ }catch{
+   manual.value=prompt;manual.hidden=false;manual.select();
+   $('#copied').textContent=text(['请复制下方指令。','Copy the selected prompt below.']);
+ }
+};

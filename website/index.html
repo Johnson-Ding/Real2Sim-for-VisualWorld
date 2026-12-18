@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#060606">
 <title>Open World — One world. Whose eyes?</title>
 <link rel="icon" href="mark.svg">
-<link rel="preload" as="image" href="media/faces.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="media/hall.jpg">
+<link rel="stylesheet" href="style.css?v=runtime1">
 <script defer src="dust.js"></script>
-<script defer src="world.js"></script>
+<script defer src="runtime.js"></script>
+<script defer src="world.js?v=runtime1"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,19 +43,26 @@
 <div class="intro">
 <div class="scene"><span>02</span><b></b><span>World Harness</span></div>
 <h2>World Build</h2>
-<p data-en="Write one history. Render many viewpoints.<br><br>World Harness stores the scene, events and private memories separately. Switch characters at 00:10. The same number lights up, but only one person knows the door has no power.">创作者只写一次「十七号亮起」。World Harness 根据观众选的人物和时刻，从多层世界记忆中取出他能看见、听见和记得的事，再用机位、动作与声音引导视频生成。</p>
-<a href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/skills/open-world" target="_blank" rel="noopener" class="primary"><span data-en="Explore the Harness">查看创作工具</span><svg><use href="#up"/></svg></a>
+<p data-en="The world keeps moving, even when no one is watching. Choose whose eyes to see through. The same clock drives every view.">即使无人观看，世界也在继续。选一个人，看看同一时刻，他眼里的世界。</p>
+<div id="roles"></div>
+<div class="recollection"><small data-en="Private memory">个人记忆</small><div aria-live="polite" id="recall"></div></div>
+<div class="kit">
+<button class="primary" id="copyAgent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span data-en="Copy for agent">复制给 Agent</span></button>
+<a download href="world-harness.zip"><svg><use href="#down"/></svg><span data-en="Download ZIP">下载 ZIP</span></a>
+</div>
+<a class="kitSource" href="https://github.com/Johnson-Ding/Real2Sim-for-VisualWorld/tree/main/skills" target="_blank" rel="noopener"><span data-en="7 open-source Skills on GitHub ↗">在 GitHub 查看 7 个开源技能 ↗</span></a>
+<div id="copied" role="status"></div><textarea id="manual" readonly hidden aria-label="Agent prompt"></textarea>
 </div>
 <div class="flow">
-<div class="node"><div>User View<small data-en="Character + time">人物与时刻</small></div><div id="roles"></div></div>
-<div class="memory">
-<div class="caption">World Memory <span>00:10</span></div>
-<div><small data-en="01 · Space">空间</small><span data-en="Tideline Hospital · Waiting hall">潮线医院 · 候诊大厅</span></div>
-<div><small data-en="02 · Events">共同事件</small><span data-en="Two tones. Number 17 lights up.">双音响起，叫号屏亮起 17。</span></div>
-<div class="private"><small data-en="03 · Private">个人记忆</small><span aria-live="polite" id="recall"></span></div>
+<div class="projection">
+<div class="readout"><span data-en="User view">用户视角</span><strong id="observer"></strong><time>00:00</time></div>
+<div class="output"><img src="media/lin.jpg" alt=""><button id="toggleRun" class="circle"></button></div>
 </div>
-<div class="filter"><b data-en="POV filter">视角筛选</b><span data-en="Keep only what this person sees, hears and knows.">只保留此人所见、所闻、所知。</span></div>
-<div class="node"><div>Video Gen<small data-en="Camera + motion + sound">机位、动作与声音</small></div><button id="sample"><img alt=""><span data-en="Preview">播放样片</span><svg><use href="#play"/></svg></button></div>
+<canvas id="simulation" width="1200" height="580" aria-hidden="true"></canvas>
+<div class="renderLabel">Video Gen</div>
+<div class="readout base"><span data-en="World runtime">世界运行</span><strong id="event"></strong></div>
+<div class="track"><i></i></div>
+<small class="disclosure" data-en="Interactive simulation · Pre-rendered video">交互模拟 · 视频为预渲染素材</small>
 </div>
 </section>
 <section id="paris" class="stage">

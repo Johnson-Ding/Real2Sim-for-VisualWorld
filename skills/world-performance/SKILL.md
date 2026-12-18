@@ -1,6 +1,6 @@
 ---
 name: world-performance
-description: 在潮线医院 V2 中复跑 Blender 多人骨骼表演，校验多机位道具和门的坐标、接触期间的脚滑、叫号帧及直渲解码。用于改动时间轴、人体、布景、机位或剪辑后的回归。
+description: Check character animation, contact and camera continuity in the Tideline Blender example. 在潮线医院 V2 中复跑 Blender 多人骨骼表演，校验多机位道具和门的坐标、接触期间的脚滑、叫号帧及直渲解码。用于改动时间轴、人体、布景、机位或剪辑后的回归。
 ---
 从 V2 根目录运行。先在独立副本中保留已有片和哈希。用装有 NumPy、Pillow 的 Python 和 PATH 中的 Blender 5.3、FFmpeg。依赖项目中的米制场景、命名和 12 fps 时基。
 
